@@ -190,3 +190,9 @@ Uma diferença conhecida em relação a uma instalação do pacman: o script de
 pós-instalação do Perl, que troca `@PERL_RELOCATE@` pelo caminho da
 instalação em `Config.pm`, não roda. O `@INC` do Perl é calculado a partir do
 `perl.exe` e não depende disso; só compilar módulos XS dependeria.
+
+## Licença
+
+Os scripts e os textos deste repositório usam a [licença NIPS-CERN](LICENSE).
+Os pacotes do bundle ficam com as próprias licenças, descritas em
+[O que a release publica](#o-que-a-release-publica).
