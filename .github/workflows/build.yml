@@ -16,6 +16,26 @@ on:
         default: ""
 
 jobs:
+  actions:
+    name: ações fixadas
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Uma tag ou um branch muda de lugar, e o código que roda aqui mudaria
+      # sem um commit neste repositório.
+      - name: Ações fixadas num commit
+        run: |
+          loose=$(grep -rnE '^ *(- +)?uses:' .github/workflows |
+            grep -vE 'uses: +(\./|[^@ ]+@[0-9a-f]{40} +# )' || true)
+          if [ -n "$loose" ]; then
+            echo "Ações sem o SHA inteiro do commit e a versão no comentário:"
+            echo "$loose"
+            exit 1
+          fi
+
   build:
     runs-on: windows-latest
     permissions:
@@ -27,15 +47,15 @@ jobs:
       LACE_TOOLCHAIN_REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # O Python que roda os scripts (não é o do bundle): o 3.14 lê zstd.
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
 
       - name: Cache dos pacotes
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             .cache/pkgs
@@ -58,7 +78,7 @@ jobs:
         shell: bash
         run: python scripts/package.py dist/msys --tag "${TAG:-dev}"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aurora-msys
           path: |
