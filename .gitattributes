@@ -1,0 +1,3 @@
+# O Git do Windows troca o fim de linha ao baixar, e o ruff reprovaria na
+# máquina o que passa no CI.
+*.py text eol=lf

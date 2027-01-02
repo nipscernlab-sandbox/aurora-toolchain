@@ -10,9 +10,11 @@ The organization owner responsible for the project is named in [`CODEOWNERS`](CO
 
 ## The checks to run
 
-There is no single command yet. These run what the `build` job of [`build.yml`](.github/workflows/build.yml) runs, in the same order. They need Windows and Python 3.14:
+There is no single command yet. These run what the `estilo` and `build` jobs of [`build.yml`](.github/workflows/build.yml) run, in the same order. The first two need `ruff`, and the others need Windows and Python 3.14:
 
 ```sh
+ruff format --check
+ruff check
 python scripts/assemble.py dist/msys
 python scripts/cocotb.py dist/msys
 python scripts/trim.py dist/msys
