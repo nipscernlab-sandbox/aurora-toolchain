@@ -106,7 +106,9 @@ class Resolver:
                 license=info.get("license", []),
                 base=info.get("pkgbase", [name])[0],
             )
-        raise RequestError(f"{name} {version} não está no repositório {repo}:\n  " + "\n  ".join(errors))
+        raise RequestError(
+            f"{name} {version} não está no repositório {repo}:\n  " + "\n  ".join(errors)
+        )
 
     def candidates(self, name):
         found = [pkgs[name] for pkgs in self.repos.values() if name in pkgs]
@@ -136,7 +138,9 @@ class Resolver:
             repo, pinned = self.pins[name]
             pkg = self.exact(repo, name, pinned)
             if not satisfies(pkg.version, op, version):
-                raise RequestError(f"{wanted_by} pede {dependency}, e o packages.txt trava {name} {pinned}")
+                raise RequestError(
+                    f"{wanted_by} pede {dependency}, e o packages.txt trava {name} {pinned}"
+                )
             return pkg
         found = self.candidates(name)
         if not found:
@@ -144,7 +148,8 @@ class Resolver:
         if len(found) > 1:
             names = ", ".join(sorted(p.name for p in found))
             raise RequestError(
-                f"vários pacotes atendem {name} (pedido por {wanted_by}): {names}; peça um deles no packages.txt"
+                f"vários pacotes atendem {name} (pedido por {wanted_by}): {names}; "
+                "peça um deles no packages.txt"
             )
         pkg = found[0]
         provided = pkg.provided_version(name)
@@ -152,7 +157,9 @@ class Resolver:
             return pkg
         if op == "=" and pkg.name == name:
             return self.exact(repo_of(name), name, version)
-        raise RequestError(f"{wanted_by} pede {dependency}, e o repositório tem {pkg.name} {pkg.version}")
+        raise RequestError(
+            f"{wanted_by} pede {dependency}, e o repositório tem {pkg.name} {pkg.version}"
+        )
 
     def resolve(self, wants):
         for repo, name, version in wants:
@@ -186,9 +193,15 @@ def pypi_entry(name, version):
     if name == "cocotb":
         chosen = [f for f in files if f["packagetype"] == "sdist"]
     else:
-        chosen = [f for f in files if f["filename"].endswith(("-py3-none-any.whl", "-py2.py3-none-any.whl"))]
+        chosen = [
+            f
+            for f in files
+            if f["filename"].endswith(("-py3-none-any.whl", "-py2.py3-none-any.whl"))
+        ]
     if not chosen:
-        raise RequestError(f"{name} {version} não tem {'fonte' if name == 'cocotb' else 'wheel puro'} no PyPI")
+        raise RequestError(
+            f"{name} {version} não tem {'fonte' if name == 'cocotb' else 'wheel puro'} no PyPI"
+        )
     f = chosen[0]
     return {
         "name": name,
@@ -256,7 +269,10 @@ def main():
     LOCK.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     total = sum(p["size"] or 0 for p in msys2)
-    say(f"{LOCK.name}: {len(msys2)} pacotes do MSYS2 ({total / 2**20:.0f} MiB), {len(python)} do PyPI")
+    say(
+        f"{LOCK.name}: {len(msys2)} pacotes do MSYS2 ({total / 2**20:.0f} MiB), "
+        f"{len(python)} do PyPI"
+    )
     for p in msys2:
         if p["requested"]:
             print(f"  {p['name']} {p['version']}")

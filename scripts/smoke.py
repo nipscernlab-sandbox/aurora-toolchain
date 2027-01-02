@@ -101,7 +101,13 @@ def main():
     (work / "ghdl" / "work").mkdir(parents=True)
     common = ["--std=08", "--workdir=work"]
     results["ghdl"] = (
-        flow("ghdl", [*ghdl, "-a", *common, work / "dff.vhd", work / "dff_tb.vhd"], work / "ghdl", env, smoke_ok=False)
+        flow(
+            "ghdl",
+            [*ghdl, "-a", *common, work / "dff.vhd", work / "dff_tb.vhd"],
+            work / "ghdl",
+            env,
+            smoke_ok=False,
+        )
         and flow("ghdl", [*ghdl, "-e", *common, "dff_tb"], work / "ghdl", env, smoke_ok=False)
         and flow("ghdl", [*ghdl, "-r", *common, "dff_tb", "--wave=dff_tb.ghw"], work / "ghdl", env)
         and (work / "ghdl" / "dff_tb.ghw").is_file()

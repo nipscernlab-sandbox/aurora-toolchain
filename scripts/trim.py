@@ -131,7 +131,9 @@ def main():
             removed += target.stat().st_size
             by_reason[reason] = by_reason.get(reason, 0) + target.stat().st_size
             target.unlink()
-    for folder in sorted((p for p in bundle.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+    for folder in sorted(
+        (p for p in bundle.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True
+    ):
         if not any(folder.iterdir()):
             folder.rmdir()
 
