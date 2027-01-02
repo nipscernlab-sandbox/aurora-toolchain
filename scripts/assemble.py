@@ -31,7 +31,6 @@ from common import (
     say,
 )
 
-
 # (o que, arquivo no bundle, trecho, troca)
 FILE_PATCHES = [
     (
@@ -79,7 +78,9 @@ def apply_patches(out: Path) -> None:
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("out", type=Path, help="a pasta do bundle (apagada antes)")
-    parser.add_argument("--mirror", default=default_mirror(), help="a URL da release com os pacotes")
+    parser.add_argument(
+        "--mirror", default=default_mirror(), help="a URL da release com os pacotes"
+    )
     args = parser.parse_args()
 
     lock = load_lock()
@@ -92,9 +93,14 @@ def main():
     files = {}
     installs = []
     for entry in lock["msys2"]:
-        path = fetch_checked(package_sources(entry, args.mirror), package_cache(entry), entry["sha256"])
+        path = fetch_checked(
+            package_sources(entry, args.mirror), package_cache(entry), entry["sha256"]
+        )
         files[entry["name"]] = extract_package(path, entry["repo"], out)
-        print(f"  {entry['name']} {entry['version']}: {len(files[entry['name']])} arquivos", flush=True)
+        print(
+            f"  {entry['name']} {entry['version']}: {len(files[entry['name']])} arquivos",
+            flush=True,
+        )
         if has_install_script(path):
             installs.append(entry["name"])
 

@@ -93,7 +93,9 @@ def main():
         "packages": packages,
     }
     manifest_path = dist / f"{name}.json"
-    manifest_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
     archive = dist / f"{name}.zip"
     say(f"compactando {len(present)} arquivos em {archive.name}")
@@ -111,7 +113,10 @@ def main():
         "".join(f"{sha256_of(p)}  {p.name}\n" for p in (archive, manifest_path)),
         encoding="utf-8",
     )
-    say(f"{archive.name}: {archive.stat().st_size / 2**20:.0f} MiB; {manifest_path.name}; {sums.name}")
+    say(
+        f"{archive.name}: {archive.stat().st_size / 2**20:.0f} MiB; "
+        f"{manifest_path.name}; {sums.name}"
+    )
 
 
 if __name__ == "__main__":

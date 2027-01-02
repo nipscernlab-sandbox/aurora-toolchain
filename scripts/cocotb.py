@@ -46,13 +46,13 @@ RUNNER_PATCHES = [
         # O script verilator (Perl, sem extensão) não executa no Windows, e o
         # shutil.which não o acha: roda pelo perl.exe do bundle.
         "achar o verilator e rodá-lo pelo Perl",
-        '''    def _simulator_in_path_build_only(self) -> None:
+        """    def _simulator_in_path_build_only(self) -> None:
         executable = shutil.which("verilator")
         if executable is None:
             raise SystemExit("ERROR: verilator executable not found!")
         self.executable: str = executable
-''',
-        '''    def _simulator_in_path_build_only(self) -> None:
+""",
+        """    def _simulator_in_path_build_only(self) -> None:
         # lace-toolchain: no Windows o verilator é um script Perl sem
         # extensão, que o Windows não executa e o shutil.which não acha.
         # Ele roda pelo perl.exe que está no PATH.
@@ -71,20 +71,20 @@ RUNNER_PATCHES = [
             raise SystemExit("ERROR: verilator executable not found!")
         self.executable: str = executable
         self._verilator_command = [executable]
-''',
+""",
     ),
     (
         "chamar o verilator pelo comando acima",
-        '''        cmds.append(
+        """        cmds.append(
             [
                 self.executable,
                 "-cc",
-''',
-        '''        cmds.append(
+""",
+        """        cmds.append(
             [
                 *self._verilator_command,
                 "-cc",
-''',
+""",
     ),
     (
         # O wrapper Perl do verilator remonta os argumentos numa linha de
@@ -98,13 +98,13 @@ RUNNER_PATCHES = [
         # libstdc++.a não tem o construtor de movimento do std::string que o
         # verilated.o usa (a AURORA, no gcc 15, ligava estática).
         "ligar a VPI estática",
-        '''                "-LDFLAGS",
+        """                "-LDFLAGS",
                 f"-Wl,-rpath,{cocotb_tools.config.libs_dir} -L{cocotb_tools.config.libs_dir} -lcocotbvpi_verilator",
-''',
-        '''                "-LDFLAGS", f"-L{cocotb_tools.config.libs_dir}",
+""",  # noqa: E501 - o texto exato do cocotb
+        """                "-LDFLAGS", f"-L{cocotb_tools.config.libs_dir}",
                 "-LDFLAGS", "-lcocotbvpi_verilator",
                 "-LDFLAGS", "-lgpi",
-''',
+""",
     ),
 ]
 
@@ -246,7 +246,8 @@ def main():
     print(f"  cocotb/libs: {', '.join(sorted(p.name for p in libs.iterdir()))}")
     if icarus is None or not icarus.is_file():
         raise SystemExit(
-            f"a VPI do Icarus não está onde o cocotb a procura ({found.stdout.strip() or found.stderr.strip()})"
+            "a VPI do Icarus não está onde o cocotb a procura "
+            f"({found.stdout.strip() or found.stderr.strip()})"
         )
     if not (libs / archive.name).is_file():
         raise SystemExit(f"falta {archive.name} em {libs}")
