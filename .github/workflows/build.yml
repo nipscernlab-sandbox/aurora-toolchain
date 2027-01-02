@@ -36,6 +36,16 @@ jobs:
             exit 1
           fi
 
+  # O formato e o lint do Python, com as ferramentas e a configuração do
+  # laboratório (ruff.toml). Só confere: não reescreve nada.
+  code-style:
+    name: estilo
+    permissions:
+      contents: read
+    uses: nipscernlab/.github/.github/workflows/code-style.yml@77e39ddf1a0be3b3f3c92bdf27ca3502d2b34dbd # main
+    with:
+      python: true
+
   build:
     runs-on: windows-latest
     permissions:
